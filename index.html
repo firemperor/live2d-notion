@@ -5,29 +5,38 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Live2D 看板娘</title>
     <style>
-        /* 让页面干净，只显示 Live2D */
+        /* 重置默认样式 */
         * {
             margin: 0;
             padding: 0;
+            box-sizing: border-box;
         }
+
+        /* 页面背景 = Notion 夜间模式背景色 */
         body {
-            background: transparent;
-            overflow: hidden;
-            height: 100vh;
+            background-color: #191919;
+            min-height: 100vh;
             display: flex;
             justify-content: center;
             align-items: center;
+            overflow: hidden;
         }
-        /* 调整 Live2D 容器位置 */
+
+        /* Live2D 容器 - 水平居中 + 垂直居中 */
         #live2d-widget {
-            position: fixed;
-            bottom: 0;
-            right: 0;
+            position: relative;
             width: 300px;
             height: 400px;
-            pointer-events: none;
+            /* 如果想让它可交互，删掉下面这行 */
+            pointer-events: auto;
         }
-        /* 如果要让鼠标可交互，去掉 pointer-events: none */
+
+        /* 可选：让 canvas 完全填充容器 */
+        #live2d-widget canvas {
+            display: block;
+            width: 100% !important;
+            height: 100% !important;
+        }
     </style>
 </head>
 <body>
