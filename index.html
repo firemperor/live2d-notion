@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Live2D 看板娘</title>
+    <style>
+        /* 让页面干净，只显示 Live2D */
+        * {
+            margin: 0;
+            padding: 0;
+        }
+        body {
+            background: transparent;
+            overflow: hidden;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        /* 调整 Live2D 容器位置 */
+        #live2d-widget {
+            position: fixed;
+            bottom: 0;
+            right: 0;
+            width: 300px;
+            height: 400px;
+            pointer-events: none;
+        }
+        /* 如果要让鼠标可交互，去掉 pointer-events: none */
+    </style>
+</head>
+<body>
+    <!-- Live2D 容器 -->
+    <div id="live2d-widget"></div>
+
+    <!-- 加载 Live2D 脚本 -->
+    <script src="https://fastly.jsdelivr.net/npm/live2d-widgets@1.0.1/dist/autoload.js">
+    </script>
+</body>
+</html>
